@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Dorson's GitHub Portfolio</title>
+ 
+ <!-- NO EXTERNAL DEPENDENCIES: Using native CSS and JavaScript -->
+ 
+ <style>
+ /* 1. System Font Stack (Replaces Inter) */
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+ transition: background-color 0.3s ease;
+ min-height: 100vh;
+ }
+
+ /* 2. Theming Variables (Total 9 Themes) */
+ :root {
+ /* NEW DEFAULT: SUNSET ORANGE */
+ --color-bg: #210f13;
+ --color-primary: #FF5722; /* Deep Orange */
+ --color-secondary: #FFCCBC; /* Light Peach */
+ --color-text: #fae8e8;
+ --color-card: #331a20;
+ --color-shadow: rgba(255, 87, 34, 0.1);
+ }
+
+ /* Original Dark Warm (now an explicit option) */
+ [data-theme="dark-warm"] {
+ --color-bg: #1a110a;
+ --color-primary: #ff8c42;
+ --color-secondary: #e09f7a;
+ --color-text: #f5f5f5;
+ --color-card: #2c1e13;
+ --color-shadow: rgba(255, 140, 66, 0.1);
+ }
+
+ [data-theme="light-teal"] {
+ --color-bg: #f0fffb;
+ --color-primary: #008080;
+ --color-secondary: #36c9c6;
+ --color-text: #1f2937;
+ --color-card: #ffffff;
+ --color-shadow: rgba(0, 128, 128, 0.15);
+ }
+
+ [data-theme="deep-navy"] {
+ --color-bg: #0f172a;
+ --color-primary: #a78bfa;
+ --color-secondary: #6366f1;
+ --color-text: #e0e7ff;
+ --color-card: #1e293b;
+ --color-shadow: rgba(167, 139, 250, 0.1);
+ }
+
+ [data-theme="forest-green"] {
+ --color-bg: #1c2826;
+ --color-primary: #4CAF50; /* Green */
+ --color-secondary: #FFC107; /* Amber/Gold */
+ --color-text: #e8f5e9;
+ --color-card: #263633;
+ --color-shadow: rgba(76, 175, 80, 0.15);
+ }
+
+ [data-theme="high-contrast"] {
+ --color-bg: #000000;
+ --color-primary: #00FFFF; /* Cyan */
+ --color-secondary: #FFFFFF;
+ --color-text: #FFFFFF;
+ --color-card: #111111;
+ --color-shadow: rgba(0, 255, 255, 0.1);
+ }
+
+ /* SUNSET ORANGE - Moved to :root, but kept here for reference if switched back */
+ [data-theme="sunset-orange"] {
+ --color-bg: #210f13;
+ --color-primary: #FF5722;
+ --color-secondary: #FFCCBC;
+ --color-text: #fae8e8;
+ --color-card: #331a20;
+ --color-shadow: rgba(255, 87, 34, 0.1);
+ }
+
+ /* NEW BRIGHT THEMES for extreme sunlight */
+ [data-theme="bright-gold"] {
+ --color-bg: #ffffff; /* Brightest white */
+ --color-primary: #FFD700; /* Gold */
+ --color-secondary: #A0522D; /* Sienna/Dark Brown for contrast */
+ --color-text: #0a0a0a;
+ --color-card: #f8f8f8;
+ --color-shadow: rgba(255, 215, 0, 0.25); /* Stronger shadow on bright background */
+ }
+
+ [data-theme="azure-sky"] {
+ --color-bg: #f0f8ff; /* Alice Blue */
+ --color-primary: #1e90ff; /* Dodger Blue */
+ --color-secondary: #00bcd4; /* Cyan */
+ --color-text: #102a43;
+ --color-card: #ffffff;
+ --color-shadow: rgba(30, 144, 255, 0.15);
+ }
+
+ [data-theme="lime-zest"] {
+ --color-bg: #f7f7f7; /* Light Gray */
+ --color-primary: #00FF00; /* Electric Lime */
+ --color-secondary: #4a4a4a; /* Dark Gray for contrast */
+ --color-text: #000000;
+ --color-card: #ffffff;
+ --color-shadow: rgba(0, 255, 0, 0.2);
+ }
+
+ /* 3. Global Color Application and Transitions */
+ .bg-page { background-color: var(--color-bg); }
+ .text-main { color: var(--color-text); }
+ .text-primary { color: var(--color-primary); }
+ .text-secondary { color: var(--color-secondary); }
+ .bg-card { background-color: var(--color-card); }
+ .shadow-custom { box-shadow: 0 10px 15px -3px var(--color-shadow), 0 4px 6px -2px var(--color-shadow); }
+ .border-primary { border-color: var(--color-primary); }
+
+ /* Smooth transitions for theme switching */
+ .bg-card, .bg-page, .text-main, .text-primary, .border-primary, .sidebar {
+ transition: all 0.5s ease;
+ }
+
+ /* 4. Layout and Component Styling */
+ 
+ /* Container */
+ .container {
+ max-width: 80rem; 
+ margin-left: auto;
+ margin-right: auto;
+ padding: 1rem; 
+ }
+ @media (min-width: 640px) {
+ .container { padding: 1.5rem; } 
+ }
+ @media (min-width: 1024px) {
+ .container { padding: 2rem; } 
+ }
+ 
+ /* Header - CSS Grid container */
+ .header {
+ position: sticky;
+ top: 0;
+ z-index: 10;
+ padding: 0.75rem 1rem;
+ box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+ background-color: color-mix(in srgb, var(--color-bg) 95%, transparent); 
+ backdrop-filter: blur(5px);
+ 
+ display: grid;
+ grid-template-columns: 1fr; 
+ grid-template-rows: auto auto; 
+ gap: 0.75rem; 
+ }
+ 
+ /* Wrapper for the Menu Button and Title (Grid Row 1) */
+ .header-top-row {
+ display: flex;
+ align-items: center; 
+ justify-content: flex-start; 
+ }
+ 
+ /* Titles and Text */
+ .h1-logo { 
+ font-size: 1.5rem; 
+ font-weight: 800; 
+ letter-spacing: -0.05em; 
+ margin: 0; 
+ } 
+
+ .h2-title { font-size: 2.25rem; font-weight: 700; margin-bottom: 0.75rem; text-align: center; } 
+ @media (min-width: 640px) {
+ .h2-title { font-size: 3rem; } 
+ }
+ .intro-text { font-size: 1.125rem; text-align: center; } 
+
+ /* Buttons and Focus */
+ .button-base {
+ padding: 0.5rem;
+ border-radius: 9999px; 
+ transition: background-color 0.2s, color 0.2s, transform 0.1s;
+ cursor: pointer;
+ border: none;
+ }
+ /* Default hover for non-crate buttons */
+ .button-base:hover { background-color: var(--color-primary); color: var(--color-bg); }
+
+ .focus-ring-primary:focus {
+ outline: 2px solid transparent;
+ outline-offset: 2px;
+ box-shadow: 0 0 0 2px var(--color-primary);
+ }
+ 
+ /* --- CRATE SHADOW WRAPPER & NON-TILTING SHADOW (SHADOW 30% SMALLER) --- */
+ .crate-shadow-wrapper {
+ position: relative;
+ /* Added margin-right for title separation (1.75rem) */
+ margin-right: 1.75rem; 
+ }
+
+ .crate-shadow-wrapper::after {
+ content: '';
+ position: absolute;
+ 
+ /* Center roughly */
+ left: 50%;
+ bottom: -0.5rem; /* Position it slightly below the button's footprint */
+ 
+ /* Shape: Wide and flat ellipse/line-like (Approx. 30% smaller than previous) */
+ width: 3.25rem; /* Reduced from 4.5rem */
+ height: 0.5rem; /* Reduced from 0.75rem */
+ border-radius: 50%; /* Rounded edges for soft blur effect */
+ 
+ /* Style: Gray, translucent, and blurred */
+ background-color: rgba(128, 128, 128, 0.4); 
+ filter: blur(5px); 
+ z-index: -1; 
+ 
+ /* 2D Transform: Skew and flatten/scale slightly to match perspective */
+ /* scaleX(0.9) reduced from 1.3 */
+ transform: translateX(-50%) perspective(1px) skewX(-15deg) scaleX(0.9);
+ 
+ transition: transform 0.3s ease, background-color 0.3s ease, filter 0.3s ease;
+ }
+
+ /* Hover effect on the wrapper */
+ .crate-shadow-wrapper:hover::after {
+ /* Shadow lifts with the crate (becomes smaller, lighter, and fuzzier) */
+ background-color: rgba(128, 128, 128, 0.2); 
+ /* scaleX(0.8) reduced from 1.1 */
+ transform: translateX(-50%) perspective(1px) skewX(-15deg) scaleX(0.8) translateY(-0.25rem); /* Lift slightly and contract scale */
+ filter: blur(8px); /* Fuzzier shadow when "lifting" */
+ }
+ 
+ /* --- TREASURE CRATE BOX STYLE (3D Isometric) --- */
+ .treasure-button-style {
+ /* Base shape: more square for a crate/box look */
+ height: 3rem; 
+ width: 3rem; 
+ padding: 0.75rem;
+ border-radius: 0.25rem; 
+ 
+ /* 1. Base Perspective and Rotation for 3D View */
+ transform: rotateX(20deg) rotateY(-20deg) skewX(5deg); 
+ 
+ /* 2. Background and Borders (Front Face - lightest shade) */
+ background: linear-gradient(to bottom, #795548, #6d4c41); /* Front face wood texture */
+ border: 1px solid #3e2723; /* Dark edge for separation */
+ 
+ /* 3. Shadowing to represent Top and Right faces - REMOVED the overall drop shadow */
+ box-shadow: 
+ /* Top Face Illusion */
+ 0 -0.5rem 0 0 #a1887f, 
+ 0 -0.5rem 0 1px #3e2723, 
+ 
+ /* Right Face Illusion */
+ 0.5rem 0 0 0 #5d4037, 
+ 0.5rem 0 0 1px #3e2723; 
+
+ cursor: pointer;
+ transition: transform 0.3s ease, box-shadow 0.3s ease;
+ }
+
+ /* Hover effect for the 3D crate */
+ .treasure-button-style:hover {
+ /* Lifts up slightly and maintains 3D angle */
+ transform: rotateX(20deg) rotateY(-20deg) skewX(5deg) scale(1.05); 
+ box-shadow: 
+ /* Brighter Top Face on hover */
+ 0 -0.5rem 0 0 #bcaaa4, 
+ 0 -0.5rem 0 1px #3e2723, 
+ /* Slightly lighter Right Face on hover */
+ 0.5rem 0 0 0 #6d4c41, 
+ 0.5rem 0 0 1px #3e2723; 
+ }
+
+ /* Icon (Emoji) positioning and color */
+ .treasure-button-style .crate-icon {
+ color: #f5f5f5; /* Explicitly set light color, though emoji color is often fixed */
+ font-size: 1.75rem; /* Make the emoji larger to fill the 3rem button */
+ line-height: 1; /* Ensure no extra line height pushes the icon */
+ display: block;
+ /* Counter-rotate the icon to keep it visually flat relative to the screen */
+ transform: rotateX(-20deg) rotateY(20deg) skewX(-5deg); 
+ }
+ /* --- END TREASURE CRATE BOX STYLE --- */
+
+
+ /* Input Field Styling */
+ .search-input {
+ width: 100%;
+ padding: 0.75rem 1rem;
+ border-radius: 0.5rem;
+ border: 1px solid var(--color-secondary);
+ background-color: var(--color-bg);
+ color: var(--color-text);
+ transition: border-color 0.3s;
+ box-sizing: border-box; 
+ }
+ .search-input:focus {
+ border-color: var(--color-primary);
+ outline: none;
+ box-shadow: 0 0 0 1px var(--color-primary);
+ }
+
+ /* Repository Grid */
+ .repo-grid {
+ display: grid;
+ grid-template-columns: repeat(1, minmax(0, 1fr)); 
+ gap: 1.5rem; 
+ }
+ @media (min-width: 768px) {
+ .repo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } 
+ }
+ @media (min-width: 1024px) {
+ .repo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } 
+ }
+ 
+ /* Repository Card */
+ .repo-card {
+ display: block;
+ border-radius: 0.75rem; 
+ padding: 1.5rem; 
+ text-decoration: none;
+ border: 1px solid transparent;
+ transform: scale(1);
+ transition: transform 0.3s, border-color 0.3s, opacity 0.3s;
+ }
+ .repo-card:hover {
+ transform: scale(1.02);
+ border-color: color-mix(in srgb, var(--color-primary) 50%, transparent); 
+ }
+
+ /* Card Content */
+ .card-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } 
+ .card-description { font-size: 0.875rem; margin-bottom: 1rem; } 
+ .card-footer { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; font-weight: 500; } 
+ .card-footer > div { display: flex; align-items: center; }
+ .language-dot { margin-right: 0.25rem; display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 9999px; }
+
+ /* Sidebar - UPDATED for responsiveness and scrolling */
+ .sidebar {
+ position: fixed;
+ top: 0;
+ left: 0;
+ width: 80vw; 
+ height: 100%;
+ overflow-y: auto; 
+ box-shadow: 10px 0 15px -3px rgba(0, 0, 0, 0.2);
+ transform: translateX(-100%);
+ transition: transform 0.3s ease-in-out;
+ z-index: 20;
+ border-right: 1px solid color-mix(in srgb, var(--color-primary) 50%, transparent); 
+ display: flex;
+ flex-direction: column;
+ padding: 1.5rem;
+ }
+ /* Width adjustment for normal/desktop screens */
+ @media (min-width: 640px) {
+ .sidebar {
+ width: min(50vw, 25rem); 
+ }
+ }
+
+ .sidebar-open { transform: translateX(0); }
+
+ /* Overlay */
+ .overlay {
+ position: fixed;
+ inset: 0;
+ background-color: rgba(0, 0, 0, 0.5); 
+ opacity: 0;
+ pointer-events: none;
+ transition: opacity 0.3s ease-in-out;
+ z-index: 10;
+ }
+ .overlay-active { opacity: 1; pointer-events: auto; }
+ 
+ /* Theme Swatches */
+ .color-swatch-grid {
+ display: grid;
+ /* Changed to 3 columns for better spacing with 9 total themes */
+ grid-template-columns: repeat(3, 1fr); 
+ gap: 1rem;
+ padding-top: 0.5rem;
+ }
+ .color-swatch {
+ width: 3rem;
+ height: 3rem;
+ border-radius: 50%;
+ cursor: pointer;
+ transition: transform 0.2s, box-shadow 0.2s;
+ border: 2px solid var(--color-text); /* Fallback border */
+ box-sizing: border-box;
+ }
+ .swatch-selected {
+ transform: scale(1.15);
+ box-shadow: 0 0 0 3px var(--color-card), 0 0 0 6px var(--color-primary);
+ }
+
+ /* Loading/Error */
+ .col-span-full { grid-column: 1 / -1; }
+ .spinner-container { display: flex; justify-content: center; align-items: center; padding: 3rem 0; }
+ .loading-spinner {
+ animation: spin 1s linear infinite;
+ height: 2.5rem;
+ width: 2.5rem;
+ }
+ @keyframes spin {
+ from { transform: rotate(0deg); }
+ to { transform: rotate(360deg); }
+ }
+ .error-message { text-align: center; padding: 3rem 0; }
+ 
+ /* Custom scrollbar - UPDATED FOR 3D EFFECT AND WIDER THUMB */
+ ::-webkit-scrollbar { 
+ width: 1.5rem; /* Set to 1.5rem (approx 24px) for easier clicking */ 
+ }
+ ::-webkit-scrollbar-track { 
+ background: var(--color-bg); 
+ }
+ ::-webkit-scrollbar-thumb { 
+ background: var(--color-primary); /* Primary color for high visibility */
+ border-radius: 0.75rem; /* Half the width (1.5rem / 2) */
+ border: 4px solid var(--color-bg); /* Outer border separating thumb from track, slightly thicker */
+ /* 3D and "Double Border" effect using box-shadow */
+ box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.4), /* Inner shadow for 3D depth */
+ inset 0 0 0 2px var(--color-secondary); /* Inner "double border" line */
+ }
+ ::-webkit-scrollbar-thumb:hover { 
+ /* Slightly different color on hover for visual feedback */
+ background: color-mix(in srgb, var(--color-primary) 80%, var(--color-secondary)); 
+ /* Deeper inner shadow on hover */
+ box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.6), 
+ inset 0 0 0 2px var(--color-secondary);
+ }
+ </style>
+</head>
+
+<body class="bg-page">
+
+ <!-- Header / Navigation Bar (CSS Grid container) -->
+ <header class="header">
+ 
+ <!-- Grid Row 1: Menu Button and Title -->
+ <div class="header-top-row"> 
+ 
+ <!-- Menu Trigger Wrapper (For the Flat Ground Shadow) -->
+ <div class="crate-shadow-wrapper">
+ <!-- Menu Trigger (Stylized as a 3D Treasure Crate) -->
+ <button id="menu-button" class="button-base focus-ring-primary treasure-button-style" aria-label="Open Site Map Menu">
+ <!-- Updated Menu Icon to HTML Character Code (Ballot Box) -->
+ <span class="crate-icon">&#128464;</span>
+ </button>
+ </div>
+ 
+ <!-- Logo / Title -->
+ <h1 class="h1-logo text-primary">
+ dorson.github.io
+ </h1>
+ </div>
+
+ <!-- Grid Row 2: Search Input (Full width) -->
+ <div class="header-search-row">
+ <input type="text" id="repo-search" placeholder="Filter projects by name, language, or description..." class="search-input">
+ </div>
+ </header>
+
+ <!-- Main Content Area -->
+ <main class="container">
+
+ <!-- Introduction Section -->
+ <section style="margin-bottom: 3rem;">
+ <h2 class="h2-title text-main">
+ Repository & App Index
+ </h2>
+ <p class="intro-text text-secondary">
+ A dynamic map of projects, applications, and links from the
+ <span style="font-family: monospace;" class="text-primary">dorson.github.io</span> account.
+ </p>
+ </section>
+
+ <!-- Repository List (Loading state/Error handled by JS) -->
+ <section>
+ <div id="repo-list" class="repo-grid">
+ <!-- Repository Cards will be injected here by JavaScript -->
+ <div id="loading-spinner" class="col-span-full spinner-container">
+ <!-- Custom SVG Loading Spinner -->
+ <svg class="loading-spinner text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+ <circle style="opacity: 0.25;" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+ <path style="opacity: 0.75;" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+ </svg>
+ <span class="ml-3 text-main" style="margin-left: 0.75rem;">Loading repositories...</span>
+ </div>
+ </div>
+ <div id="error-message" class="col-span-full error-message text-main" style="display: none;">
+ <p class="intro-text" style="font-weight: 500;">
+ Couldn't load repositories. Please check the username or API availability.
+ </p>
+ <p class="text-secondary" style="font-size: 0.875rem;">
+ (Defaulting to showing no projects if the API fails.)
+ </p>
+ </div>
+ </section>
+ </main>
+
+ <!-- Off-Canvas Sidebar Menu (Link Sitemap & Theme Switcher) -->
+ <div id="sidebar" class="sidebar bg-card shadow-xl">
+ <div style="padding: 0; height: 100%; display: flex; flex-direction: column;">
+ <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+ <h3 class="text-xl font-semibold text-primary" style="font-size: 1.25rem; font-weight: 600;">Site Map & Tools</h3>
+ <!-- Close Button uses standard theme colors -->
+ <button id="close-menu-button" class="button-base text-primary focus-ring-primary" aria-label="Close menu">
+ <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" style="height: 1.5rem; width: 1.5rem;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+ <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+ </svg>
+ </button>
+ </div>
+
+ <!-- Theme Swatches Selector -->
+ <div style="margin-bottom: 2rem; padding: 1rem; border-radius: 0.5rem; border: 1px solid color-mix(in srgb, var(--color-secondary) 50%, transparent); background-color: color-mix(in srgb, var(--color-bg) 50%, transparent);">
+ <p style="font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem;" class="text-main">Color Theme Selector (9 options)</p>
+ <div id="theme-swatch-container" class="color-swatch-grid">
+ <!-- Default/Original Dark/Medium -->
+ <div class="color-swatch" data-theme="sunset-orange" style="background-color: #FF5722;" title="Sunset Orange (Default)"></div>
+ <div class="color-swatch" data-theme="dark-warm" style="background-color: #ff8c42;" title="Dark Warm"></div>
+ <div class="color-swatch" data-theme="deep-navy" style="background-color: #a78bfa;" title="Deep Navy"></div>
+ 
+ <!-- Medium/Forest/Contrast -->
+ <div class="color-swatch" data-theme="light-teal" style="background-color: #008080;" title="Light Teal"></div>
+ <div class="color-swatch" data-theme="forest-green" style="background-color: #4CAF50;" title="Forest Green"></div>
+ <div class="color-swatch" data-theme="high-contrast" style="background-color: #00FFFF; border: 2px solid #fff;" title="High Contrast (Black)"></div>
+
+ <!-- NEW BRIGHT/SUNLIGHT THEMES -->
+ <div class="color-swatch" data-theme="bright-gold" style="background-color: #FFD700; border: 2px solid #000;" title="Bright Gold (Sunlight)"></div>
+ <div class="color-swatch" data-theme="azure-sky" style="background-color: #1e90ff; border: 2px solid #102a43;" title="Azure Sky (Sunlight)"></div>
+ <div class="color-swatch" data-theme="lime-zest" style="background-color: #00FF00; border: 2px solid #000;" title="Lime Zest (Sunlight)"></div>
+ </div>
+ </div>
+
+ <!-- Quick Links / Sitemap -->
+ <div style="flex-grow: 1;">
+ <h4 class="text-lg font-semibold mb-3 text-main" style="font-size: 1.125rem; font-weight: 600; margin-bottom: 0.75rem;">Quick Links</h4>
+ <ul style="display: flex; flex-direction: column; gap: 0.25rem;">
+ <li><a href="https://github.com/dorson" target="_blank" class="text-secondary" style="color: var(--color-secondary); transition: color 0.2s; display: block; padding: 0.5rem; border-radius: 0.375rem; text-decoration: none;">
+ <span style="margin-right: 0.5rem;">🔗</span> Main GitHub Profile
+ </a></li>
+ <li><a href="#" class="text-secondary" style="color: var(--color-secondary); transition: color 0.2s; display: block; padding: 0.5rem; border-radius: 0.375rem; text-decoration: none;">
+ <span style="margin-right: 0.5rem;">⭐</span> Featured Projects
+ </a></li>
+ <li><a href="#" class="text-secondary" style="color: var(--color-secondary); transition: color 0.2s; display: block; padding: 0.5rem; border-radius: 0.375rem; text-decoration: none;">
+ <span style="margin-right: 0.5rem;">✉️</span> Contact Information
+ </a></li>
+ </ul>
+ </div>
+ </div>
+ </div>
+
+ <!-- Overlay for closing the sidebar on outside click -->
+ <div id="overlay" class="overlay"></div>
+
+
+ <script>
+ const GITHUB_USER = 'dorson';
+ const REPOS_API_URL = `https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=100`;
+ const repoListElement = document.getElementById('repo-list');
+ const loadingSpinner = document.getElementById('loading-spinner');
+ const errorMessage = document.getElementById('error-message');
+ const body = document.body;
+ const themeSwatches = document.querySelectorAll('.color-swatch');
+ const sidebar = document.getElementById('sidebar');
+ const overlay = document.getElementById('overlay');
+ const menuButton = document.getElementById('menu-button');
+ const closeMenuButton = document.getElementById('close-menu-button');
+ const searchInput = document.getElementById('repo-search');
+
+ // Store repository data globally after initial fetch to enable filtering
+ let allRepositories = [];
+
+ // --- Utility Functions ---
+
+ // Exponential backoff retry logic for API calls
+ async function fetchWithRetry(url, options = {}, maxRetries = 3) {
+ for (let i = 0; i < maxRetries; i++) {
+ try {
+ const response = await fetch(url, options);
+ if (response.ok) {
+ return response;
+ }
+ if (response.status === 403 && i < maxRetries - 1) {
+ // GitHub rate limit, wait longer
+ const waitTime = Math.pow(2, i) * 1000 + (Math.random() * 1000);
+ console.warn(`Rate limit hit, retrying in ${waitTime / 1000}s...`);
+ await new Promise(resolve => setTimeout(resolve, waitTime));
+ continue;
+ }
+ throw new Error(`HTTP error! status: ${response.status}`);
+ } catch (error) {
+ if (i === maxRetries - 1) {
+ throw error;
+ }
+ const waitTime = Math.pow(2, i) * 1000 + (Math.random() * 1000);
+ console.warn(`Fetch failed, retrying in ${waitTime / 1000}s...`);
+ await new Promise(resolve => setTimeout(resolve, waitTime));
+ }
+ }
+ }
+
+ /**
+ * Renders a single repository card.
+ * @param {object} repo - The repository object from the GitHub API.
+ */
+ function renderRepoCard(repo) {
+ const description = repo.description || 'No description provided for this repository.';
+ const language = repo.language || 'N/A';
+ const stars = repo.stargazers_count || 0;
+
+ return `
+ <a href="${repo.html_url}" target="_blank" class="repo-card bg-card shadow-custom text-main focus-ring-primary" data-name="${repo.name.toLowerCase()}" data-language="${language.toLowerCase()}">
+ <h3 class="card-title text-primary">${repo.name}</h3>
+ <p class="card-description text-secondary">${description}</p>
+ <div class="card-footer text-main">
+ <div style="font-weight: 500;">
+ <span class="language-dot" style="background-color: ${getLanguageColor(language)};"></span>
+ ${language}
+ </div>
+ <div style="font-weight: 500;">
+ <svg xmlns="http://www.w3.org/2000/svg" class="text-secondary" style="height: 1rem; width: 1rem; margin-right: 0.25rem; color: var(--color-secondary);" viewBox="0 0 20 20" fill="currentColor">
+ <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.817 2.05a1 1 0 00-.363 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.817-2.05a1 1 0 00-1.175 0l-2.817 2.05c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+ </svg>
+ ${stars}
+ </div>
+ </div>
+ </a>
+ `;
+ }
+
+ /**
+ * Simple color mapping for common languages (Purely aesthetic)
+ */
+ function getLanguageColor(language) {
+ const colors = {
+ 'JavaScript': '#f1e05a', 'TypeScript': '#2b7489', 'HTML': '#e34c26', 'CSS': '#563d7c',
+ 'Python': '#3572A5', 'Java': '#b07219', 'Shell': '#89e051', 'C++': '#f34b7d',
+ 'C#': '#178600', 'Go': '#00ADD8', 'Ruby': '#701516', 'PHP': '#4F5D95',
+ 'Kotlin': '#F18E33', 'Swift': '#ffac45', 'Vue': '#41b883', 'React': '#61dafb',
+ 'Default': '#ccc'
+ };
+ return colors[language] || colors['Default'];
+ }
+
+ // --- Search Functionality ---
+
+ function filterRepositories() {
+ const filterValue = searchInput.value.toLowerCase().trim();
+ const repoCards = repoListElement.querySelectorAll('.repo-card');
+ let foundCount = 0;
+
+ repoCards.forEach(card => {
+ const name = card.getAttribute('data-name');
+ const language = card.getAttribute('data-language');
+
+ // Check against name or language
+ if (name.includes(filterValue) || language.includes(filterValue) || filterValue === '') {
+ card.style.display = 'block';
+ card.style.opacity = '1';
+ foundCount++;
+ } else {
+ card.style.display = 'none';
+ card.style.opacity = '0';
+ }
+ });
+
+ // Update error message visibility if needed
+ const noResults = document.getElementById('no-results-message');
+ if (foundCount === 0) {
+ if (!noResults) {
+ repoListElement.insertAdjacentHTML('beforeend', `
+ <p id="no-results-message" class="col-span-full error-message text-main intro-text" style="padding: 1rem 0;">
+ No repositories matched the search term: <strong>${filterValue}</strong>
+ </p>
+ `);
+ } else {
+ noResults.style.display = 'block';
+ noResults.innerHTML = `No repositories matched the search term: <strong>${filterValue}</strong>`;
+ }
+ } else {
+ if (noResults) noResults.style.display = 'none';
+ }
+ }
+
+ // --- Theme Management ---
+
+ /**
+ * Sets the active color theme and updates the swatch visuals.
+ * @param {string} themeName - The name of the theme.
+ */
+ function setTheme(themeName) {
+ body.setAttribute('data-theme', themeName);
+ localStorage.setItem('selectedTheme', themeName);
+
+ // Update swatch visuals
+ themeSwatches.forEach(swatch => {
+ swatch.classList.remove('swatch-selected');
+ if (swatch.getAttribute('data-theme') === themeName) {
+ swatch.classList.add('swatch-selected');
+ }
+ });
+ }
+
+ /**
+ * Initializes the theme on page load and attaches listeners to swatches.
+ */
+ function initTheme() {
+ // Set 'sunset-orange' as the new default fallback
+ const savedTheme = localStorage.getItem('selectedTheme') || 'sunset-orange'; 
+ setTheme(savedTheme);
+ 
+ // Attach event listeners to theme swatches
+ themeSwatches.forEach(swatch => {
+ swatch.addEventListener('click', () => {
+ const theme = swatch.getAttribute('data-theme');
+ setTheme(theme);
+ });
+ });
+ }
+
+ // --- Sidebar/Menu Management ---
+
+ function openSidebar() {
+ sidebar.classList.add('sidebar-open');
+ overlay.classList.add('overlay-active');
+ document.body.style.overflow = 'hidden'; 
+ }
+
+ function closeSidebar() {
+ sidebar.classList.remove('sidebar-open');
+ overlay.classList.remove('overlay-active');
+ document.body.style.overflow = '';
+ }
+
+ function initSidebar() {
+ menuButton.addEventListener('click', openSidebar);
+ closeMenuButton.addEventListener('click', closeSidebar);
+ overlay.addEventListener('click', closeSidebar);
+ searchInput.addEventListener('keyup', filterRepositories); 
+ }
+
+ // --- GitHub Data Fetching ---
+
+ async function fetchRepositories() {
+ repoListElement.innerHTML = ''; 
+
+ try {
+ // Show loading spinner
+ loadingSpinner.style.display = 'flex';
+ repoListElement.appendChild(loadingSpinner);
+
+ const response = await fetchWithRetry(REPOS_API_URL);
+ const repos = await response.json();
+
+ // Hide loading spinner
+ loadingSpinner.style.display = 'none';
+
+ if (Array.isArray(repos) && repos.length > 0) {
+ allRepositories = repos
+ .filter(repo => !repo.fork)
+ .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
+
+ // Render all repos initially
+ allRepositories.forEach(repo => {
+ repoListElement.insertAdjacentHTML('beforeend', renderRepoCard(repo));
+ });
+ } else {
+ repoListElement.innerHTML = `
+ <p class="col-span-full error-message text-main intro-text" style="padding: 1rem 0;">
+ No active, non-fork repositories found for user <span style="font-family: monospace;" class="text-primary">${GITHUB_USER}</span>.
+ </p>
+ `;
+ }
+
+ } catch (error) {
+ console.error("Error fetching repositories:", error);
+ loadingSpinner.style.display = 'none'; 
+ errorMessage.style.display = 'block'; 
+ repoListElement.appendChild(errorMessage);
+ }
+ }
+
+ // --- Initialize Application ---
+ window.onload = function() {
+ initTheme();
+ initSidebar();
+ fetchRepositories();
+ }
+ </script>
+</body>
+</html>
